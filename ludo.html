@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ludo Board</title>
+
+    <style>
+
+        body{
+            margin:0;
+            padding:20px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:white;
+        }
+
+        .board{
+            width:750px;
+            height:750px;
+
+            display:grid;
+
+            grid-template-columns:repeat(15,1fr);
+            grid-template-rows:repeat(15,1fr);
+
+            border:3px solid black;
+
+            position:relative;
+        }
+
+        .cell{
+            border:1px solid #777;
+            background:white;
+        }
+
+        /* BLACK CORNERS */
+
+        .black{
+            background:black;
+        }
+
+        /* HOME COLORS */
+
+        .green{
+            background:#00a000;
+        }
+
+        .yellow{
+            background:#fff000;
+        }
+
+        .red{
+            background:#ed0000;
+        }
+
+        .blue{
+            background:#1515e8;
+        }
+
+        /* PAWN AREA */
+
+        .home{
+            background:white;
+            position:relative;
+        }
+
+        /* PAWNS */
+
+        .pawn{
+            width:25px;
+            height:25px;
+
+            border-radius:50%;
+
+            border:3px solid #555;
+
+            position:absolute;
+
+            left:50%;
+            top:45%;
+
+            transform:translate(-50%,-50%);
+        }
+
+        .gp{
+            background:#18e735;
+        }
+
+        .yp{
+            background:#ffbd12;
+        }
+
+        .rp{
+            background:#ff2020;
+        }
+
+        .bp{
+            background:#303cff;
+        }
+
+        /* CENTRE */
+
+        .center{
+            position:absolute;
+
+            left:40%;
+            top:40%;
+
+            width:20%;
+            height:20%;
+
+            border:3px solid #555;
+
+            background:
+                conic-gradient(
+                    from 45deg,
+                    #fff000 0deg 90deg,
+                    #1515e8 90deg 180deg,
+                    #ed0000 180deg 270deg,
+                    #00a000 270deg 360deg
+                );
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="board">
+
+    <!-- ROW 1 -->
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+
+
+    <!-- ROW 2 -->
+    <div class="cell black"></div>
+
+    <div class="cell green"></div>
+    <div class="cell green"></div>
+    <div class="cell green"></div>
+    <div class="cell green"></div>
+
+    <div class="cell black"></div>
+
+    <div class="cell"></div>
+    <div class="cell yellow"></div>
+    <div class="cell"></div>
+
+    <div class="cell black"></div>
+
+    <div class="cell yellow"></div>
+    <div class="cell yellow"></div>
+    <div class="cell yellow"></div>
+    <div class="cell yellow"></div>
+
+    <div class="cell black"></div>
+
+
+    <!-- ROW 3 -->
+    <div class="cell black"></div>
+
+    <div class="cell green"></div>
+
+    <div class="cell home">
+        <div class="pawn gp"></div>
+    </div>
+
+    <div class="cell home">
+        <div class="pawn gp"></div>
+    </div>
+
+    <div class="cell green"></div>
+
+    <div class="cell black"></div>
+
+    <div class="cell"></div>
+    <div class="cell yellow"></div>
+    <div class="cell"></div>
+
+    <div class="cell black"></div>
+
+    <div class="cell yellow"></div>
+
+    <div class="cell home">
+        <div class="pawn yp"></div>
+    </div>
+
+    <div class="cell home">
+        <div class="pawn yp"></div>
+    </div>
+
+    <div class="cell yellow"></div>
+
+    <div class="cell black"></div>
+
+
+    <!-- ROW 4 -->
+    <div class="cell black"></div>
+
+    <div class="cell green"></div>
+
+    <div class="cell home">
+        <div class="pawn gp"></div>
+    </div>
+
+    <div class="cell home">
+        <div class="pawn gp"></div>
+    </div>
+
+    <div class="cell green"></div>
+
+    <div class="cell black"></div>
+
+    <div class="cell"></div>
+    <div class="cell yellow"></div>
+    <div class="cell"></div>
+
+    <div class="cell black"></div>
+
+    <div class="cell yellow"></div>
+
+    <div class="cell home">
+        <div class="pawn yp"></div>
+    </div>
+
+    <div class="cell home">
+        <div class="pawn yp"></div>
+    </div>
+
+    <div class="cell yellow"></div>
+
+    <div class="cell black"></div>
+
+
+    <!-- ROW 5 -->
+    <div class="cell black"></div>
+
+    <div class="cell green"></div>
+    <div class="cell green"></div>
+    <div class="cell green"></div>
+    <div class="cell green"></div>
+
+    <div class="cell black"></div>
+
+    <div class="cell"></div>
+    <div class="cell yellow"></div>
+    <div class="cell"></div>
+
+    <div class="cell black"></div>
+
+    <div class="cell yellow"></div>
+    <div class="cell yellow"></div>
+    <div class="cell yellow"></div>
+    <div class="cell yellow"></div>
+
+    <div class="cell black"></div>
+
+
+    <!-- ROW 6 -->
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+
+    <div class="cell"></div>
+    <div class="cell yellow"></div>
+    <div class="cell"></div>
+
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+
+
+    <!-- ROW 7 -->
+    <div class="cell"></div>
+    <div class="cell green"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell blue"></div>
+    <div class="cell"></div>
+
+
+    <!-- ROW 8 -->
+    <div class="cell"></div>
+    <div class="cell green"></div>
+    <div class="cell green"></div>
+    <div class="cell green"></div>
+    <div class="cell green"></div>
+    <div class="cell green"></div>
+
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+
+    <div class="cell blue"></div>
+    <div class="cell blue"></div>
+    <div class="cell blue"></div>
+    <div class="cell blue"></div>
+    <div class="cell blue"></div>
+    <div class="cell"></div>
+
+
+    <!-- ROW 9 -->
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+
+    <div class="cell"></div>
+    <div class="cell red"></div>
+    <div class="cell"></div>
+
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+
+
+    <!-- ROW 10 -->
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+
+    <div class="cell"></div>
+    <div class="cell red"></div>
+    <div class="cell"></div>
+
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+
+
+    <!-- ROW 11 -->
+    <div class="cell black"></div>
+
+    <div class="cell red"></div>
+    <div class="cell red"></div>
+    <div class="cell red"></div>
+    <div class="cell red"></div>
+
+    <div class="cell black"></div>
+
+    <div class="cell"></div>
+    <div class="cell red"></div>
+    <div class="cell"></div>
+
+    <div class="cell black"></div>
+
+    <div class="cell blue"></div>
+    <div class="cell blue"></div>
+    <div class="cell blue"></div>
+    <div class="cell blue"></div>
+
+    <div class="cell black"></div>
+
+
+    <!-- ROW 12 -->
+    <div class="cell black"></div>
+
+    <div class="cell red"></div>
+
+    <div class="cell home">
+        <div class="pawn rp"></div>
+    </div>
+
+    <div class="cell home">
+        <div class="pawn rp"></div>
+    </div>
+
+    <div class="cell red"></div>
+
+    <div class="cell black"></div>
+
+    <div class="cell"></div>
+    <div class="cell red"></div>
+    <div class="cell"></div>
+
+    <div class="cell black"></div>
+
+    <div class="cell blue"></div>
+
+    <div class="cell home">
+        <div class="pawn bp"></div>
+    </div>
+
+    <div class="cell home">
+        <div class="pawn bp"></div>
+    </div>
+
+    <div class="cell blue"></div>
+
+    <div class="cell black"></div>
+
+
+    <!-- ROW 13 -->
+    <div class="cell black"></div>
+
+    <div class="cell red"></div>
+
+    <div class="cell home">
+        <div class="pawn rp"></div>
+    </div>
+
+    <div class="cell home">
+        <div class="pawn rp"></div>
+    </div>
+
+    <div class="cell red"></div>
+
+    <div class="cell black"></div>
+
+    <div class="cell"></div>
+    <div class="cell red"></div>
+    <div class="cell"></div>
+
+    <div class="cell black"></div>
+
+    <div class="cell blue"></div>
+
+    <div class="cell home">
+        <div class="pawn bp"></div>
+    </div>
+
+    <div class="cell home">
+        <div class="pawn bp"></div>
+    </div>
+
+    <div class="cell blue"></div>
+
+    <div class="cell black"></div>
+
+
+    <!-- ROW 14 -->
+    <div class="cell black"></div>
+
+    <div class="cell red"></div>
+    <div class="cell red"></div>
+    <div class="cell red"></div>
+    <div class="cell red"></div>
+
+    <div class="cell black"></div>
+
+    <div class="cell"></div>
+    <div class="cell red"></div>
+    <div class="cell"></div>
+
+    <div class="cell black"></div>
+
+    <div class="cell blue"></div>
+    <div class="cell blue"></div>
+    <div class="cell blue"></div>
+    <div class="cell blue"></div>
+
+    <div class="cell black"></div>
+
+
+    <!-- ROW 15 -->
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+
+    <div class="cell"></div>
+    <div class="cell"></div>
+    <div class="cell"></div>
+
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+    <div class="cell black"></div>
+
+
+    <!-- ONE CENTRE -->
+    <div class="center"></div>
+
+</div>
+
+</body>
+</html>
